@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;display:flex;min-height:100vh;align-items:center;justify-content:center}
+button{background:0;border:2px solid #ffb86b;color:#ffb86b;width:140px;height:52px;font-size:1.3rem;font-weight:700;border-radius:40px;cursor:pointer;position:relative;overflow:hidden;transition:.2s;box-shadow:0 0 12px #ffb86b55}
+button::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#ffb86b,transparent 70%);opacity:0;transition:.15s}
+button:hover::before{opacity:.7}
+button:hover{color:#fffacd;border-color:#fff2b5;box-shadow:0 0 28px #ffd78c;scale:1.02}
+button:active{scale:.97}
+</style>
+</head>
+<body>
+<button id=b>celebrate</button>
+<script>
+let b=document.getElementById('b');
+b.onmousemove=e=>{let r=b.getBoundingClientRect();b.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');b.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')};
+b.onmouseleave=()=>{b.style.setProperty('--x','50%');b.style.setProperty('--y','50%')};
+
+
+b.onclick=()=>{for(let i=0;i<30;i++){setTimeout(()=>{let c=document.createElement('div');c.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-20px;width:8px;height:8px;background:hsl(${Math.random()*360},80%,60%);border-radius:50%;pointer-events:none;animation:fall ${1+Math.random()}s linear`;document.body.appendChild(c);setTimeout(()=>c.remove(),1500)},i*30)}};
+let s=document.createElement('style');s.innerHTML='@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}';document.head.appendChild(s);
+</script>
+</body>
+</html>
